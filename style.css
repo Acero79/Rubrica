@@ -1,0 +1,44 @@
+body{
+    background-color: rgb(16, 161, 177);
+    color: rgb(89, 207, 144);
+}
+
+.custom-shadow{
+    box-shadow: 2px 2px 5px rgb(80, 186, 130);
+}
+
+.btn-custom{
+    height: 100px;
+    width: 200px;
+    padding: 30px 40px;
+    color: rgb(89, 207, 144);
+    border: 2px solid rgb(89, 207, 144);
+    display: block;
+    margin: auto;
+}
+
+.btn-custom:hover{
+    background-color: rgb(89, 207, 144);
+    color: rgb(16, 161, 177);;
+}
+
+p{
+    margin: 0;
+    padding: 0;
+}
+
+.card-custom{
+    box-shadow: 2px 2px 5px rgb(80, 186, 130);
+    height: 50px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 10px;
+    
+}
+
+.icon{
+    cursor: pointer;
+
+}
