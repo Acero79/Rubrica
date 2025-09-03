@@ -4,6 +4,7 @@ let addContactBtn = document.querySelector('#addContactBtn');
 let nameImput = document.querySelector('#nameImput');
 let numberImput = document.querySelector('#numberImput');
 let removeContactBtn = document.querySelector('#removeContactBtn');
+let modcontactBtn = document.querySelector('#modContactBtn');
 
 let check=false;
 
@@ -59,7 +60,25 @@ const rubrica = {
             this.showContacts();
         }
 
+    },
+
+    modContact: function (nomeDaModificare, nuovoNumero) {
+    let trovato = false;
+    this.lista_contatti.forEach((contatto) => {
+        if (contatto.contact_name === nomeDaModificare) {
+            contatto.phone_number = nuovoNumero;
+            trovato = true;
+        }
+    });
+
+    if (trovato) {
+        this.showContacts();
+        alert(`Contatto "${nomeDaModificare}" aggiornato con successo.`);
+    } else {
+        alert(`Contatto "${nomeDaModificare}" non trovato.`);
     }
+}
+
 };
 
 
@@ -90,6 +109,20 @@ removeContactBtn.addEventListener('click', ()=>{
         }
 
 });
+
+modcontactBtn.addEventListener('click', () => {
+    const nome = nameImput.value.trim();
+    const numero = numberImput.value.trim();
+
+    if (nome && numero) {
+        rubrica.modContact(nome, numero);
+        nameImput.value = '';
+        numberImput.value = '';
+    } else {
+        alert('Inserisci sia il nome che il nuovo numero.');
+    }
+});
+
 
 
 
